@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Zona Verde Bets</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{margin:0;font-family:Arial;background:#0b2e1a;color:#fff}
+header{background:#0f5132;padding:20px;text-align:center}
+header h1{color:#00ff88;margin:0}
+.container{max-width:900px;margin:auto;padding:16px}
+.card{background:#143d2a;border-radius:14px;padding:18px;margin-bottom:16px}
+input,button{width:100%;padding:12px;border-radius:8px;border:none;margin-top:8px}
+button{background:#00ff88;font-weight:bold;cursor:pointer}
+.locked{filter:blur(6px)}
+.notice{font-size:13px;color:#b5ffda}
+a{color:#00ff88;text-decoration:none}
+@media(max-width:600px){
+  header p{font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Zona Verde Bets</h1>
+  <p>Análises e estudos esportivos</p>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2>🔒 Palpites Premium</h2>
+    <p class="notice">Conteúdo educativo. Não garantimos ganhos.</p>
+    <div id="palpites" class="locked"></div>
+
+    <input id="codigo" placeholder="Digite o código de acesso">
+    <button onclick="liberar()">Liberar Palpites</button>
+    <p id="msg"></p>
+
+    <p class="notice">
+      Não tem código? <a href="como-obter-codigo.html">Veja como obter</a>
+    </p>
+  </div>
+</div>
+
+<script>
+function liberar(){
+  const codigoSalvo=localStorage.getItem("codigoZVB");
+  const c=document.getElementById("codigo").value;
+  if(c===codigoSalvo && c){
+    const txt=localStorage.getItem("palpitesZVB")||"";
+    document.getElementById("palpites").innerHTML =
+  "<pre style='white-space:pre-wrap;font-family:Arial'>" + txt + "</pre>";
+    document.getElementById("palpites").classList.remove("locked");
+    document.getElementById("msg").innerText="✅ Acesso liberado";
+  }else{
+    document.getElementById("msg").innerText="❌ Código inválido";
+  }
+}
+</script>
+</body>
+</html>

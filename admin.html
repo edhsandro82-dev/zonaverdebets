@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Admin • Zona Verde Bets</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{font-family:Arial;background:#0b2e1a;color:#fff;padding:20px}
+.card{background:#143d2a;border-radius:12px;padding:20px;margin-bottom:16px}
+h1,h2{color:#00ff88}
+input,textarea,button{width:100%;padding:12px;border-radius:8px;border:none;margin-top:8px}
+button{background:#00ff88;font-weight:bold;cursor:pointer}
+.hide{display:none}
+.small{font-size:13px;color:#b5ffda}
+</style>
+</head>
+<body>
+
+<h1>🔐 Admin — Zona Verde Bets</h1>
+
+<div id="login" class="card">
+  <h2>Entrar</h2>
+  <input type="password" id="senha" placeholder="Senha do admin">
+  <button onclick="entrar()">Entrar</button>
+  <p id="msgLogin"></p>
+</div>
+
+<div id="painel" class="hide">
+  <div class="card">
+    <h2>📋 Palpites</h2>
+    <p class="small">Um palpite por linha</p>
+    <textarea id="palpites" rows="8"></textarea>
+    <button onclick="salvarPalpites()">Salvar Palpites</button>
+  </div>
+
+  <div class="card">
+    <h2>🔑 Código de Acesso</h2>
+    <input id="codigo" placeholder="Ex: ZVB123">
+    <button onclick="salvarCodigo()">Salvar Código</button>
+  </div>
+
+  <p id="msg"></p>
+</div>
+
+<script>
+const SENHA_ADMIN = "admin123"; // TROQUE AQUI
+
+function entrar(){
+  const s=document.getElementById("senha").value;
+  if(s===SENHA_ADMIN){
+    document.getElementById("login").classList.add("hide");
+    document.getElementById("painel").classList.remove("hide");
+  }else{
+    document.getElementById("msgLogin").innerText="Senha incorreta";
+  }
+}
+function salvarPalpites(){
+  localStorage.setItem("palpitesZVB",document.getElementById("palpites").value);
+  document.getElementById("msg").innerText="✅ Palpites salvos";
+}
+function salvarCodigo(){
+  localStorage.setItem("codigoZVB",document.getElementById("codigo").value);
+  document.getElementById("msg").innerText="✅ Código salvo";
+}
+</script>
+</body>
+</html>
